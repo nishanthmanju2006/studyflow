@@ -1,0 +1,224 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated student profile and study preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "studyStreak": { "type": "number" },
+        "lastStudyDate": { "type": "string", "maxLength": 32 },
+        "bestStudyHour": { "type": "number" },
+        "dailyHours": { "type": "number" },
+        "preferredLang": { "type": "string", "enum": ["en", "ta", "hi"] },
+        "remindersEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "studyStreak", "dailyHours", "preferredLang", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "A course or subject grouping lecture decks and exam dates.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "coverKey": { "type": "string", "enum": ["physics", "cs", "bio", "default"] },
+        "examDate": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "coverKey", "createdAt", "updatedAt"]
+    },
+    "Lecture": {
+      "title": "Lecture",
+      "description": "Processed YouTube lecture or uploaded audio deck with summary, topics, and timestamped segments.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "sourceUrl": { "type": "string", "maxLength": 500 },
+        "youtubeId": { "type": "string", "maxLength": 32 },
+        "channelTitle": { "type": "string", "maxLength": 120 },
+        "durationSec": { "type": "number" },
+        "summary": { "type": "string", "maxLength": 4000 },
+        "transcriptSource": { "type": "string", "enum": ["captions", "web_grounded", "transcribe", "manual", "demo"] },
+        "language": { "type": "string", "enum": ["en", "ta", "hi"] },
+        "keyTerms": { "type": "array" },
+        "segments": { "type": "array" },
+        "mindMap": { "type": "object" },
+        "cardCount": { "type": "number" },
+        "masteredCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subjectId", "title", "summary", "transcriptSource", "language", "cardCount", "masteredCount", "createdAt", "updatedAt"]
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "Timestamp-linked flashcard with SM-2 spaced repetition state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "lectureId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "question": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "answer": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "timestampSec": { "type": "number" },
+        "misconception": { "type": "string", "maxLength": 500 },
+        "distractors": { "type": "array" },
+        "ease": { "type": "number" },
+        "interval": { "type": "number" },
+        "reps": { "type": "number" },
+        "lapses": { "type": "number" },
+        "nextDueAt": { "type": "number" },
+        "lastReviewedAt": { "type": "number" },
+        "rewrittenHint": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "lectureId", "subjectId", "topic", "question", "answer", "difficulty", "timestampSec", "ease", "interval", "reps", "lapses", "nextDueAt", "createdAt", "updatedAt"]
+    },
+    "StudyResource": {
+      "title": "StudyResource",
+      "description": "AI-suggested reading topic or student-saved link/note for a lecture.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "lectureId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "url": { "type": "string", "maxLength": 500 },
+        "note": { "type": "string", "maxLength": 1200 },
+        "sourceType": { "type": "string", "enum": ["ai", "student"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "lectureId", "title", "sourceType", "createdAt"]
+    },
+    "ReviewEvent": {
+      "title": "ReviewEvent",
+      "description": "Immutable review log used for streaks and smart study-hour analytics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "lectureId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "cardId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "topic": { "type": "string", "maxLength": 120 },
+        "quality": { "type": "number" },
+        "hourOfDay": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "lectureId", "cardId", "quality", "hourOfDay", "createdAt"]
+    },
+    "StudyPlanBlock": {
+      "title": "StudyPlanBlock",
+      "description": "Scheduled weekly study block for a subject and exam preparation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "day": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "subjectName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "focusTopic": { "type": "string", "maxLength": 160 },
+        "hours": { "type": "number" },
+        "cardsTarget": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "day", "subjectName", "hours", "cardsTarget", "completed", "createdAt"]
+    },
+    "SharedDeck": {
+      "title": "SharedDeck",
+      "description": "Publicly readable deck snapshot (without email/PII) shared by link with classmates.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "subjectName": { "type": "string", "maxLength": 80 },
+        "youtubeId": { "type": "string", "maxLength": 32 },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "cards": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerName", "title", "summary", "cards", "createdAt"]
+    },
+    "StudyRoom": {
+      "title": "StudyRoom",
+      "description": "Collaborative study room tracking group progress and hardest topics.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "code": { "type": "string", "minLength": 4, "maxLength": 16, "pattern": "^[A-Z0-9\\-]+$" },
+        "deckTitle": { "type": "string", "maxLength": 160 },
+        "shareId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "code", "deckTitle", "createdAt"]
+    },
+    "StudyRoomStat": {
+      "title": "StudyRoomStat",
+      "description": "Member recall summary inside a study room (no email/PII).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "roomId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "weakTopics": { "type": "array" },
+        "cardsMastered": { "type": "number" },
+        "cardsTotal": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "roomId", "displayName", "weakTopics", "cardsMastered", "cardsTotal", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Owner-only student profile containing email and study preferences."
+    },
+    "/users/{userId}/subjects/{subjectId}": {
+      "schema": { "$ref": "Subject" },
+      "description": "Owner-only course subjects."
+    },
+    "/users/{userId}/lectures/{lectureId}": {
+      "schema": { "$ref": "Lecture" },
+      "description": "Owner-only processed lectures with summaries and timestamped segments."
+    },
+    "/users/{userId}/lectures/{lectureId}/cards/{cardId}": {
+      "schema": { "$ref": "Flashcard" },
+      "description": "Owner-only flashcards with SM-2 spaced repetition state."
+    },
+    "/users/{userId}/lectures/{lectureId}/resources/{resourceId}": {
+      "schema": { "$ref": "StudyResource" },
+      "description": "Owner-only AI-suggested and student-saved reading resources."
+    },
+    "/users/{userId}/reviews/{reviewId}": {
+      "schema": { "$ref": "ReviewEvent" },
+      "description": "Owner-only review history for streaks and best study hour learning."
+    },
+    "/users/{userId}/studyPlans/{planId}": {
+      "schema": { "$ref": "StudyPlanBlock" },
+      "description": "Owner-only weekly study timetable blocks."
+    },
+    "/sharedDecks/{shareId}": {
+      "schema": { "$ref": "SharedDeck" },
+      "description": "Publicly readable deck snapshots shared by link (no email/PII)."
+    },
+    "/studyRooms/{roomId}": {
+      "schema": { "$ref": "StudyRoom" },
+      "description": "Study room metadata readable by signed-in users joining via room code."
+    },
+    "/studyRooms/{roomId}/stats/{memberId}": {
+      "schema": { "$ref": "StudyRoomStat" },
+      "description": "Per-member recall stats powering Study Rooms and Mentor Mode."
+    }
+  }
+}

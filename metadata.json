@@ -1,0 +1,6 @@
+{
+  "name": "StudyFlow",
+  "description": "AI study companion that turns YouTube lectures and audio into timestamp-linked flashcards, grounded RAG chat, spaced repetition, voice recall, and personalized exam study plans.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

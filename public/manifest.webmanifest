@@ -1,0 +1,47 @@
+{
+  "id": "/",
+  "name": "StudyFlow — AI Study Companion",
+  "short_name": "StudyFlow",
+  "description": "Turn any YouTube lecture into timestamped flashcards, math notes, visual diagrams, mind maps, and offline study packs on Android.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b252e",
+  "theme_color": "#0F3542",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Downloads Hub",
+      "short_name": "Downloads",
+      "url": "/?tab=downloads",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Study Planner",
+      "short_name": "Planner",
+      "url": "/?tab=planner",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    }
+  ]
+}
